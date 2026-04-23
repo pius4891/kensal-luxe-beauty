@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion } from "framer-motion";
 import { useState } from "react";
 
 export function Gallery() {
@@ -36,16 +36,30 @@ export function Gallery() {
 
   return (
     <div>
-      {/* Hero */}
-      <section className="relative py-32 bg-gradient-to-br from-[var(--nude)] to-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 text-center">
+      {/* Hero Section with Background Image */}
+      <section className="relative py-32 overflow-hidden">
+        {/* Background Image */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/images/contact-hero.png"
+            alt="Gallery Background"
+            className="w-full h-full object-cover"
+            onError={(e) => {
+              e.currentTarget.src = "https://images.unsplash.com/photo-1560066984-138dad7b458b?w=1920&h=600&fit=crop";
+            }}
+          />
+          {/* Dark Overlay for better text visibility */}
+          <div className="absolute inset-0 bg-black/50"></div>
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-5xl md:text-6xl mb-6">Gallery</h1>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            <h1 className="text-5xl md:text-6xl mb-6 text-white">Gallery</h1>
+            <p className="text-xl text-white/90 max-w-2xl mx-auto leading-relaxed">
               Explore our portfolio of transformations and artistry
             </p>
           </motion.div>
@@ -53,7 +67,7 @@ export function Gallery() {
       </section>
 
       {/* Filters */}
-      <section className="py-12 bg-white border-b border-border sticky top-20 z-40">
+      <section className="py-12 bg-white border-b border-gray-200 sticky top-20 z-40 shadow-sm">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="flex flex-wrap justify-center gap-3">
             {filters.map((filter) => (
@@ -62,8 +76,8 @@ export function Gallery() {
                 onClick={() => setActiveFilter(filter.id)}
                 className={`px-6 py-2.5 rounded-full transition-all ${
                   activeFilter === filter.id
-                    ? "bg-[var(--gold)] text-white"
-                    : "bg-[var(--nude)] text-foreground hover:bg-[var(--gold)]/20"
+                    ? "bg-[#c7a55b] text-white shadow-md"
+                    : "bg-[#fdfaf7] text-gray-700 hover:bg-[#c7a55b]/20"
                 }`}
               >
                 {filter.label}
@@ -74,7 +88,7 @@ export function Gallery() {
       </section>
 
       {/* Gallery Grid */}
-      <section className="py-16 bg-[var(--soft-white)]">
+      <section className="py-16 bg-[#fdfaf7]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
             layout
@@ -98,7 +112,7 @@ export function Gallery() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <div className="absolute bottom-6 left-6 right-6">
-                    <p className="text-white capitalize">{item.category}</p>
+                    <p className="text-white capitalize font-medium">{item.category}</p>
                   </div>
                 </div>
               </motion.div>
@@ -107,7 +121,7 @@ export function Gallery() {
 
           {filteredItems.length === 0 && (
             <div className="text-center py-20">
-              <p className="text-muted-foreground">No images found in this category</p>
+              <p className="text-gray-500">No images found in this category</p>
             </div>
           )}
         </div>
@@ -122,14 +136,17 @@ export function Gallery() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-4xl md:text-5xl mb-6">See More on Instagram</h2>
-            <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-              Follow us @luxebeauty for daily beauty inspiration, behind-the-scenes content, and exclusive offers
+            <h2 className="text-4xl md:text-5xl mb-6 text-[#1e1c1c]">See More on Instagram</h2>
+            <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+              Follow us @kensalluxe for daily beauty inspiration, behind-the-scenes content, and exclusive offers
             </p>
             <a
-              href="#"
-              className="inline-block px-10 py-4 bg-[var(--gold)] text-white rounded-full hover:bg-[#C49563] transition-all hover:scale-105"
+              href="https://instagram.com/kensalluxe"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block px-10 py-4 bg-gradient-to-r from-[#c7a55b] to-[#b8944a] text-white rounded-full hover:shadow-lg transition-all hover:scale-105"
             >
+              <i className="fab fa-instagram mr-2"></i>
               Follow Us
             </a>
           </motion.div>
@@ -137,7 +154,7 @@ export function Gallery() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 bg-gradient-to-br from-[var(--blush-pink)] to-[var(--nude)]">
+      <section className="py-24 bg-gradient-to-br from-[#fde6e3] to-[#fdfaf7]">
         <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -145,13 +162,13 @@ export function Gallery() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-4xl md:text-5xl mb-6">Ready for Your Transformation?</h2>
-            <p className="text-xl text-foreground/80 mb-8 leading-relaxed">
+            <h2 className="text-4xl md:text-5xl mb-6 text-[#1e1c1c]">Ready for Your Transformation?</h2>
+            <p className="text-xl text-gray-700 mb-8 leading-relaxed">
               Book your appointment and let our experts bring your vision to life
             </p>
             <a
               href="/contact"
-              className="inline-block px-10 py-4 bg-[var(--gold)] text-white rounded-full hover:bg-[#C49563] transition-all hover:scale-105"
+              className="inline-block px-10 py-4 bg-[#c7a55b] text-white rounded-full hover:bg-[#b8944a] transition-all hover:scale-105 shadow-md"
             >
               Book Now
             </a>

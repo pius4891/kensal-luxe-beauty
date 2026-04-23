@@ -9,7 +9,7 @@ export function Footer() {
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 bg-gradient-to-br from-[var(--blush-pink)] to-[var(--gold)] rounded-full" />
-              <span className="text-xl tracking-tight">KENSAL Luxe Beauty</span>
+              <span className="text-xl tracking-tight">Kensal Luxe Beauty</span>
             </div>
             <p className="text-muted-foreground">
               Elevating beauty through expert care and premium service.
@@ -43,7 +43,7 @@ export function Footer() {
               </div>
               <div className="flex items-start gap-3 text-muted-foreground">
                 <Mail className="w-4 h-4 mt-1 text-[var(--gold)]" />
-                <span>hello@kensalluxebeauty.com</span>
+                <span>hello@kensalbeauty.com</span>
               </div>
               <div className="flex items-start gap-3 text-muted-foreground">
                 <MapPin className="w-4 h-4 mt-1 text-[var(--gold)]" />

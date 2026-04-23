@@ -24,7 +24,7 @@ export function Navigation() {
             <div className="w-12 h-12 rounded-full overflow-hidden bg-gradient-to-br from-[#fde6e3] to-[#c7a55b] flex items-center justify-center shadow-md group-hover:shadow-lg transition-all duration-300">
               {!imageError ? (
                 <img
-                  src="/images/logo.jpg"
+                  src="/images/logo.png"
                   alt="Kensal Luxe Beauty Logo"
                   className="w-full h-full object-cover"
                   onError={() => setImageError(true)}
