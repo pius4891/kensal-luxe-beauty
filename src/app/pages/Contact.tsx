@@ -12,12 +12,35 @@ export function Contact() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setFormData({ name: "", email: "", phone: "", service: "", date: "", message: "" });
-    setTimeout(() => setSubmitted(false), 5000);
+    setLoading(true);
+    setError("");
+
+    try {
+      // Sending data to your local Express backend
+      const res = await fetch("http://localhost:5000/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (!res.ok) {
+        const data = await res.json();
+        throw new Error(data.error || "Booking failed. Please try again.");
+      }
+
+      setSubmitted(true);
+      setFormData({ name: "", email: "", phone: "", service: "", date: "", message: "" });
+      setTimeout(() => setSubmitted(false), 5000);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong. Please check your connection.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -35,7 +58,6 @@ export function Contact() {
     <div>
       {/* Hero Section with Background Image */}
       <section className="relative py-32 overflow-hidden">
-        {/* Background Image */}
         <div className="absolute inset-0 z-0">
           <img
             src="/images/contact-hero.png"
@@ -45,7 +67,6 @@ export function Contact() {
               e.currentTarget.src = "https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=1920&h=600&fit=crop";
             }}
           />
-          {/* Dark Overlay for better text visibility */}
           <div className="absolute inset-0 bg-black/50"></div>
         </div>
 
@@ -77,6 +98,12 @@ export function Contact() {
                     <p className="text-green-800">
                       Thank you for booking! We'll confirm your appointment shortly.
                     </p>
+                  </div>
+                )}
+
+                {error && (
+                  <div className="mb-8 bg-red-50 border-2 border-red-200 rounded-xl p-4">
+                    <p className="text-red-800">{error}</p>
                   </div>
                 )}
 
@@ -185,9 +212,10 @@ export function Contact() {
 
                   <button
                     type="submit"
-                    className="w-full px-8 py-4 bg-[#c7a55b] text-white rounded-full hover:bg-[#b8944a] transition-all hover:scale-[1.02] shadow-md"
+                    disabled={loading}
+                    className="w-full px-8 py-4 bg-[#c7a55b] text-white rounded-full hover:bg-[#b8944a] transition-all hover:scale-[1.02] shadow-md disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
                   >
-                    Submit Booking Request
+                    {loading ? "Submitting..." : "Submit Booking Request"}
                   </button>
                 </form>
 

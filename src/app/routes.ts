@@ -5,6 +5,7 @@ import { Services } from "./pages/Services";
 import { Gallery } from "./pages/Gallery";
 import { About } from "./pages/About";
 import { Contact } from "./pages/Contact";
+import { Admin } from "./pages/Admin"; // <-- 1. Import the Admin page
 
 export const router = createBrowserRouter([
   {
@@ -16,6 +17,7 @@ export const router = createBrowserRouter([
       { path: "gallery", Component: Gallery },
       { path: "about", Component: About },
       { path: "contact", Component: Contact },
+      { path: "admin", Component: Admin }, // <-- 2. Add this line here
     ],
   },
 ]);
