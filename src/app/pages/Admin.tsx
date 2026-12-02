@@ -24,7 +24,8 @@ export function Admin() {
   const fetchBookings = async () => {
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:5000/api/bookings", {
+      // UPDATED TO LIVE RENDER URL
+      const res = await fetch("https://kensal-luxe-beauty.onrender.com/api/bookings", {
         headers: { "x-admin-secret": "kensal-admin-2024" },
       });
       if (!res.ok) throw new Error("Failed to fetch");
@@ -40,7 +41,8 @@ export function Admin() {
   const handleDelete = async (id: number) => {
     if (!confirm("Are you sure you want to delete this booking?")) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/bookings/${id}`, {
+      // UPDATED TO LIVE RENDER URL
+      const res = await fetch(`https://kensal-luxe-beauty.onrender.com/api/bookings/${id}`, {
         method: "DELETE",
         headers: { "x-admin-secret": "kensal-admin-2024" },
       });

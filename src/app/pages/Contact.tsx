@@ -22,7 +22,7 @@ export function Contact() {
 
     try {
       // Sending data to your local Express backend
-      const res = await fetch("http://localhost:5000/api/bookings", {
+      const res = await fetch("https://kensal-luxe-beauty.onrender.com/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
